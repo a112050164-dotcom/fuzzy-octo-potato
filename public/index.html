@@ -1,1 +1,87 @@
-
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>廣告觀看研究</title>
+<style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;background:white;color:black}main{padding:1rem;overflow-wrap:anywhere}button{background:white;color:black;border:1px solid black;padding:.4em 1em}[hidden]{display:none!important}body.reading{display:block}.reading main{max-width:40rem;margin:auto;padding:clamp(1.25rem,5vw,3rem)}article{text-align:start;font-family:serif;font-size:1.125rem;line-height:2}article h1,article h2{text-align:center;line-height:1.5}article h1{font-size:1.55rem;margin:0 0 1.4rem}article h2{font-size:1.22rem;margin:2rem 0 1rem}article p{margin:0 0 1em}article footer{margin-top:2rem}article a{color:inherit}</style>
+<main><h1 id="title">廣告觀看研究</h1><p id="msg"></p><button id="go" hidden>開始填答</button><article id="debrief" hidden aria-labelledby="debrief-title">
+<h1 id="debrief-title">感謝您完成本次研究問卷！</h1>
+<p>本研究旨在探討廣告創作來源標示（AI與人類）及訴求類型（感性與理性），是否會影響閱聽者對廣告的情感共鳴及品牌態度。</p>
+<p>每位研究參與者皆會被隨機分派至四種廣告情境中的其中一種。您剛才所觀看的「樓下咖啡」，是專為本研究設計的虛構品牌，並非實際營運之品牌。</p>
+<p>問卷中呈現的「由AI創作」或「由人類創作」為本研究所設定的實驗條件，並非廣告實際製作來源的描述。本研究所使用的廣告素材，皆由研究者運用生成式AI工具輔助製作，並進行內容設計與版面調整。</p>
+<p>為避免參與者事先得知完整研究目的而影響作答，本研究於問卷填答結束後才提供上述說明，敬請理解。</p>
+<h2>【研究資料與參與權益】</h2>
+<p>您的作答資料將妥善保管，僅供本研究之學術分析使用，研究結果將以整體統計或去識別化方式呈現。</p>
+<p>若您對研究內容、實驗設計或個人資料使用方式有任何疑問，歡迎來信聯繫研究者。</p>
+<h2>【問卷填答獎勵與後續訪談】</h2>
+<p>本研究將於問卷回收結束後，隨機抽出5名符合抽獎資格之填答者，每人贈送新臺幣100元超商電子禮券，並透過電子郵件通知中獎者。</p>
+<p>另有意願參與後續深度訪談者，研究者將依研究需求進行篩選及聯繫。訪談時間約50分鐘，每位受訪者將獲得超商電子禮券200元之參與酬謝。</p>
+<p>誠摯感謝您撥冗參與本研究，您的每一份回答皆是本研究重要的學術參考。</p>
+<p>敬祝　平安順心</p>
+<footer>世新大學公共關係暨廣告學系<br>指導教授：杜雅雯教授<br>研究者：黃汶琪<br>聯絡信箱：<a href="mailto:a112050164@mail.shu.edu.tw">a112050164@mail.shu.edu.tw</a></footer>
+</article>
+<article id="short-return" hidden aria-labelledby="short-title">
+<h1 id="short-title">誠摯感謝您的關注與參與意願！</h1>
+<p>由於本研究設有特定的研究參與條件，依據您目前所提供的回答，本次問卷將於此結束，無須再進行後續填答，敬請見諒。</p>
+<p>即使此次未能邀請您繼續參與研究，我們仍由衷感謝您願意撥冗閱讀研究說明，並給予本研究關注與支持。</p>
+<p>若您對本研究有任何疑問，歡迎透過以下電子郵件與研究者聯繫：<br><a href="mailto:a112050164@mail.shu.edu.tw">a112050164@mail.shu.edu.tw</a></p>
+<p>再次感謝您的理解與協助。</p>
+<p>敬祝　平安順心、萬事如意</p>
+<footer>世新大學公共關係暨廣告學系<br>指導教授：杜雅雯教授<br>學生：黃汶琪</footer>
+</article>
+</main><script>
+const API='/api';
+const urls={A:'D3VG0',B:'2pZLo',C:'mq2pl',D:'XepA3'};
+const group=new URLSearchParams(location.search).get('done');
+const heading=document.getElementById('title'),msg=document.getElementById('msg'),go=document.getElementById('go');
+const storageKey='study-netlify-free-v1';
+function revealDebrief(){
+  document.body.classList.add('reading');
+  document.getElementById('debrief').hidden=false;
+  heading.hidden=true;
+  document.title='廣告觀看研究｜研究說明';
+}
+function thanks(counted){
+  if(counted===false){
+    document.body.classList.add('reading');
+    document.getElementById('short-return').hidden=false;
+    heading.hidden=true;
+    document.title='廣告觀看研究｜參與說明';
+  } else { revealDebrief(); }
+  heading.textContent='已收到您的完成通知';msg.hidden=true;go.hidden=true;}
+function unmatched(){
+  revealDebrief();
+  heading.textContent='感謝您的參與';
+  msg.textContent='若您已在 SurveyCake 按下「送出」，就不需要再次填寫。您可以關閉此頁面。';
+  go.hidden=true;
+}
+async function run(){
+  go.disabled=true;
+  try {
+    let token=localStorage.getItem(storageKey);
+    if(!token && group){unmatched();return;}
+    if(!token){token=crypto.randomUUID();localStorage.setItem(storageKey,token);}
+    const response=await fetch(API+(group?'/finish':'/start'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({group,token})});
+    if(!response.ok) throw Error();
+    const data=await response.json();
+    if(group){if(data.matched===true) thanks(data.counted); else unmatched(); return;}
+    if(data.renew){localStorage.removeItem(storageKey);return await run();}
+    if(data.done){thanks(data.counted);return;}
+    if(data.closed){heading.textContent='本研究問卷已收滿';msg.textContent='感謝您的參與與支持！';go.hidden=true;return;}
+    if(!Object.hasOwn(urls,data.group)) throw Error();
+    location.replace('https://www.surveycake.com/s/'+urls[data.group]);
+  } catch {msg.textContent=group?'暫時無法確認完成狀態，請重試。':'暫時無法連線至問卷分派服務，請稍後再試。';go.textContent='重試';go.hidden=false;}
+  finally{go.disabled=false;}
+}
+go.onclick=run;
+if(new URLSearchParams(location.search).has('setup')){
+  heading.textContent='SurveyCake 按鈕設定';
+  msg.textContent='按鈕文字：請點此通知研究者您已完成填答';
+  for(const [key,id] of Object.entries(urls)){
+    const line=document.createElement('p');
+    line.textContent=key+' ('+id+') → '+location.origin+'/?done='+key;
+    document.querySelector('main').append(line);
+  }
+} else if(group && Object.hasOwn(urls,group)){msg.textContent='正在確認完成狀態…';run();}
+else if(group){msg.textContent='此連結無效。';}
+else {
+  msg.textContent='正在前往問卷…';
+  run();
+}
+</script></html>
